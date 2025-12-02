@@ -57,20 +57,45 @@ def build_and_train_model(X_train, y_train):
     """
     Build and train a simple neural network classifier.
     """
-
-    # MLPClassifier = Multi-Layer Perceptron (a basic neural network)
+    # Configure the model for incremental training so we can visualize progress
     model = MLPClassifier(
         hidden_layer_sizes=(64,),  # one hidden layer with 64 neurons
         activation="relu",
         solver="adam",
-        max_iter=50,
+        max_iter=1,  # one iteration per partial_fit call
+        warm_start=True,
         random_state=42,
     )
 
+    classes = np.unique(y_train)
+    losses = []
+
     print("=== Training Model ===")
-    model.fit(X_train, y_train)
-    print("Training done!")
-    print()
+
+    plt.ion()
+    fig, ax = plt.subplots()
+    (line,) = ax.plot([], [], marker="o", label="Training loss")
+    ax.set_xlabel("Epoch")
+    ax.set_ylabel("Loss")
+    ax.set_title("Training progress")
+    ax.legend()
+
+    epochs = 20
+    for epoch in range(epochs):
+        model.partial_fit(X_train, y_train, classes=classes)
+        losses.append(model.loss_)
+        print(f"Epoch {epoch + 1}/{epochs} - loss: {model.loss_:.4f}")
+
+        line.set_data(range(1, len(losses) + 1), losses)
+        ax.relim()
+        ax.autoscale_view()
+        fig.canvas.draw()
+        fig.canvas.flush_events()
+        plt.pause(0.1)
+
+    plt.ioff()
+    plt.show()
+    print("Training done!\n")
 
     return model
 

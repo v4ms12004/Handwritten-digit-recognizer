@@ -1,45 +1,45 @@
-# 🧠 Digit Image Recognizer (MNIST)
+# 🖊️ Handwritten Digit Recognizer (scikit-learn)
 
-A beginner-friendly AI project that uses a **Convolutional Neural
-Network (CNN)** to recognize handwritten digits (0--9) from the **MNIST
-dataset**.
-
-This project is perfect for learning the basics of image classification,
-neural networks, and TensorFlow/Keras.
+This project trains a simple neural network on the built-in scikit-learn digits dataset (8×8 grayscale images of handwritten digits). It walks through loading the data, training, evaluation, and sample predictions with visualizations.
 
 ## ⭐ Features
 
--   Loads the MNIST dataset (70,000 digit images)
--   Preprocesses images (scaling + reshaping)
--   Builds a simple CNN using TensorFlow/Keras
--   Trains the model to recognize digits
--   Evaluates accuracy on test images
--   Displays sample predictions
--   Saves the trained model as `digit_cnn_model.h5`
+- Loads and scales the scikit-learn digits dataset
+- Trains a Multi-Layer Perceptron (MLP) classifier
+- Live training-loss visualizer to monitor progress during fitting
+- Prints evaluation metrics (accuracy + classification report)
+- Displays sample predictions with their true/predicted labels
 
 ## 📂 Project Structure
 
-    digit-image-recognizer/
-    │
-    ├── main.py
-    ├── requirements.txt
-    └── README.md
+```
+Handwritten-digit-recognizer/
+├── main.py           # End-to-end training + visualization script
+├── requirements.txt  # Python dependencies
+└── README.md         # Project overview and usage
+```
 
 ## 📦 Requirements
 
-Install dependencies:
+Install dependencies with:
 
-    pip install -r requirements.txt
+```
+pip install -r requirements.txt
+```
 
 ## ▶️ How to Run
 
-    python main.py
+From the project root:
 
-## 🧠 How It Works
+```
+python main.py
+```
 
-1.  Load MNIST dataset\
-2.  Preprocess images\
-3.  Build CNN model\
-4.  Train\
-5.  Evaluate\
-6.  Predict
+The script will:
+
+1. Load and preprocess the digits dataset.
+2. Train the MLP model while showing a live loss plot.
+3. Print evaluation metrics on the test set.
+4. Display a few test images with predicted labels.
+
+> **Note:** The script opens matplotlib windows for the training-loss plot and sample predictions. If you're running in a headless environment, set an appropriate backend (e.g., `MPLBACKEND=Agg`) or skip the plots.
